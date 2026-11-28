@@ -33,3 +33,12 @@ The following skill folders originate from `pstack/skills/` at the source commit
 [ui-taste](skills/ui-taste/SKILL.md) comes from Uizze's [hosted skill index](https://uizze.sh/.well-known/agent-skills/index.json). This copy uses the `uizze-design-v14` release (skill version `0.3.0`).
 
 The package includes its [Apache 2.0 license](skills/ui-taste/LICENSE), [third-party notices](skills/ui-taste/NOTICE), and [source manifest](skills/ui-taste/MANIFEST.json).
+
+[anti-ui-slop](skills/anti-ui-slop/SKILL.md) comes from the [Uizze GitHub repository](https://github.com/uizze/uizze/tree/fc401e9e654cbafe427b0c98142fc8bccd0c4e7e/skills/anti-ui-slop). The copy includes its license and notices.
+
+## Other design skills
+
+- [thinkui](skills/thinkui/SKILL.md) comes from the [ThinkUI repository](https://github.com/Dionisselami/thinkui/tree/b94cbdfbdd30b872288116e4c2c68a4ed0b70e56/skills/thinkui). The skill declares an MIT license and uses a hosted MCP service.
+- [design-taste-frontend](skills/design-taste-frontend/SKILL.md) comes from [Leon Lin's Taste Skill repository](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill). The copy includes the repository's MIT license and the original asset credits.
+- [emil-design-eng](skills/emil-design-eng/SKILL.md) comes from [Emil Kowalski's skills repository](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/emil-design-eng). The copy includes the repository's license.
+- [web-design-guidelines](skills/web-design-guidelines/SKILL.md) comes from [Vercel's agent skills repository](https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines). The copy includes the MIT license from the bundled [guidelines source](https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937).
