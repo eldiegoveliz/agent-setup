@@ -27,3 +27,9 @@ The following skill folders originate from `pstack/skills/` at the source commit
 - [teach](skills/teach/SKILL.md): replaced mandatory helper invocations with direct, scoped investigation and explicit evidence rules.
 - [technical-writing](skills/technical-writing/SKILL.md)
 - [unslop](skills/unslop/SKILL.md)
+
+## Uizze
+
+[ui-taste](skills/ui-taste/SKILL.md) comes from Uizze's [hosted skill index](https://uizze.sh/.well-known/agent-skills/index.json). This copy uses the `uizze-design-v14` release (skill version `0.3.0`).
+
+The package includes its [Apache 2.0 license](skills/ui-taste/LICENSE), [third-party notices](skills/ui-taste/NOTICE), and [source manifest](skills/ui-taste/MANIFEST.json).

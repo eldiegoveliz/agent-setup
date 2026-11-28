@@ -30,10 +30,12 @@ These skills may be outdated. Check the linked sources for updates before relyin
 
 I keep upstream checkouts locally in `plugins/`, which Git ignores. To update a third-party skill, I pull its upstream checkout and compare the selected files with my copies before applying changes. I preserve the adaptations noted in [CREDITS.md](CREDITS.md), review the result, and record which source revision each updated skill uses. Copying upstream files over adapted skills would overwrite my changes.
 
+For `ui-taste`, download the files listed for the skill in the [Uizze skill index](https://uizze.sh/.well-known/agent-skills/index.json). Run `sha256sum -c CHECKSUMS.sha256` inside the downloaded package before replacing the copy in `skills/ui-taste/`.
+
 My own skills can go directly into `skills/` too.
 
 ## Credits and licenses
 
-The current skills come from Lauren Tan's pstack. See [CREDITS.md](CREDITS.md) for the source revision and copied skill list.
+See [CREDITS.md](CREDITS.md) for third-party skill sources, revisions, and licenses.
 
 My original contributions are available under the [MIT license](LICENSE). Third-party material retains its original copyright and license notices, including [pstack's MIT license](LICENSES/pstack.txt).
