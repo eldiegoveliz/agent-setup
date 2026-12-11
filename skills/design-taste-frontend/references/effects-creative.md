@@ -234,7 +234,7 @@ light ones); `accentPalette` keeps it near the accent with the label at 4.5:1; `
 the CSS card steps. No fixed hues, with three exceptions, all natural colour as a photograph or a map
 app would show it: the `meadow` landscape (a blue sky over grass), the gold horizon of `dusk` (the
 other landscapes are built from the page's own hues and greys), and the map's water and parks (a blue
-and a green mixed into the land). Never violet or lavender.
+and a green mixed into the land). Reserve violet or lavender for briefs or brands that call for it.
 
 ## Use
 

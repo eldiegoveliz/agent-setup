@@ -195,7 +195,7 @@ model.
 - **One pointer effect a page:** a hover or liquid moment rules out `fx-button`, `fx-spotlight` and an
   object that turns to the pointer, and the reverse; `pick` never deals two of them.
 - **Photographs:** `giant-type-pass` and `liquid-hover` (tech) want mid to dark tones with edges and detail; a
-  pale dusk sky reads lavender in a letter and a flat sea shows no ripple. Never violet or lavender.
+  pale dusk sky reads lavender in a letter and a flat sea shows no ripple. Reserve violet or lavender for briefs or brands that call for it.
 - **No captions;** the photograph's credit goes in the footer line.
 
 ## Check it

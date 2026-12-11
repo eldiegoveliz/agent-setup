@@ -41,7 +41,7 @@ Prefer CSS transitions for interactive elements. Reserve keyframes for one-shot 
 
 ## Scale on press
 
-A subtle scale-down on click gives buttons tactile feedback. Always `scale(0.96)`, never below `0.95`, which feels exaggerated. Use CSS transitions so a release mid-press returns smoothly.
+A subtle scale-down on click gives buttons tactile feedback. Start with `scale(0.96)` and match existing interactions. Use CSS transitions so a release mid-press returns smoothly.
 
 Not every button needs it. Add a `static` prop that disables the scale where the motion would distract.
 

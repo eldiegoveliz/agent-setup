@@ -176,7 +176,6 @@ height) says; no page CSS; the scene's section stays one or two screens like eve
   belongs.
 - A print, dither, grade or filter over a photograph, on any kind.
 - A live effect or a moving canvas inside a card; a card that animates on scroll.
-- A caption explaining a visual (credits go in the one footer line); blinking or random effects;
-  violet or lavender.
+- A caption explaining a visual (credits go in the one footer line); blinking or random effects.
 - A site's code, assets or signature device copied: take only the generic idea, built from the
   skill's own scenes and moments with the client's content.

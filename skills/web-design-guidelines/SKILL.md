@@ -14,7 +14,7 @@ Review files for compliance with Web Interface Guidelines.
 ## How It Works
 
 1. Read the bundled guidelines at [references/command.md](references/command.md)
-2. Read the specified files (or prompt user for files/pattern)
+2. Read the specified files or infer the review scope as described under Usage.
 3. Check against all rules in the guidelines
 4. Output findings in the terse `file:line` format
 
@@ -48,4 +48,4 @@ When a user provides a file or pattern argument:
 3. Apply all rules from the guidelines
 4. Output findings using the format specified in the guidelines
 
-If no files specified, ask the user which files to review.
+If no files are specified, infer the scope from the request and relevant changed files. Ask only if the scope remains materially ambiguous.

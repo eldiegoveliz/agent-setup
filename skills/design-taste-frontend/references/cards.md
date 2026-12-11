@@ -193,7 +193,7 @@ Other tech card groups take a flat panel, the lit ground plain, a photograph or 
   - sky: `{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}` (silk-folds
     takes a softer accent, `#7f9fbd`, with `"tone":1`)
   - sage: `{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}`
-- A calm hue of its own keeps the page's accent rare. Never violet or lavender.
+- A calm hue of its own keeps the page's accent rare. Reserve violet or lavender for briefs or brands that call for it.
 - Hold every ground still in a card: `speed` 0 or `drift` 0, and `grainMotion` 0 on
   grain-gradient (its film grain moves otherwise). Where the bottom fade shows the ground, calm it
   there (`calmY` near 1) so the fade meets a quiet field, not a bright highlight.

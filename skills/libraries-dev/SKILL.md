@@ -114,7 +114,7 @@ input", "use libraries.dev here".
 2. Open its reference file. Use only the options it documents.
 3. Install the package with the project's package manager (lockfile tells
    you which: `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, else npm). Show the
-   command and wait for the user's go-ahead first (see Safety).
+   command and obtain approval unless installation was already explicitly authorized (see Safety).
 4. Import and place the component exactly as the reference's Basic usage
    shows, adapted to the user's markup. Respect the notes on sizing,
    containers, theme and client-only rendering.

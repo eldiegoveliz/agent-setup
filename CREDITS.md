@@ -12,7 +12,7 @@ The following skill folders originate from `pstack/skills/` at the source commit
 - [arena](skills/arena/SKILL.md): simplified to two candidates, portable Terra/Sol setup, an optional judge, and evidence-based comparison and verification.
 - [blast-radius](skills/blast-radius/SKILL.md): made history review and evidence rules self-contained and aligned optional alternative reviews with arena.
 - [bro](skills/bro/SKILL.md)
-- [how](skills/how/SKILL.md): adapted agent setup blocks for portable delegation, Terra and Sol models at medium reasoning, disabled fast mode, updated reference prompts for direct investigation and available tools, and removed the referral to the omitted rationale-investigation skill.
+- [how](skills/how/SKILL.md): adapted agent setup blocks for portable delegation, Terra and Sol models at medium reasoning, disabled fast mode, updated reference prompts for direct investigation and available tools, and removed the referral to the omitted rationale-investigation skill. Explorers now report supporting files only.
 - [principle-attack-the-premise](skills/principle-attack-the-premise/SKILL.md)
 - [principle-build-the-lever](skills/principle-build-the-lever/SKILL.md)
 - [principle-encode-lessons-in-structure](skills/principle-encode-lessons-in-structure/SKILL.md)
@@ -20,12 +20,12 @@ The following skill folders originate from `pstack/skills/` at the source commit
 - [principle-experience-first](skills/principle-experience-first/SKILL.md)
 - [principle-fix-root-causes](skills/principle-fix-root-causes/SKILL.md)
 - [principle-guard-the-context-window](skills/principle-guard-the-context-window/SKILL.md)
-- [principle-laziness-protocol](skills/principle-laziness-protocol/SKILL.md)
+- [principle-laziness-protocol](skills/principle-laziness-protocol/SKILL.md). Replaced the fixed depth limit with maintainability guidance and explicit verification.
 - [principle-prove-it-works](skills/principle-prove-it-works/SKILL.md)
 - [principle-redesign-from-first-principles](skills/principle-redesign-from-first-principles/SKILL.md)
 - [principle-separate-before-serializing-shared-state](skills/principle-separate-before-serializing-shared-state/SKILL.md)
 - [teach](skills/teach/SKILL.md): replaced mandatory helper invocations with direct, scoped investigation and explicit evidence rules.
-- [technical-writing](skills/technical-writing/SKILL.md)
+- [technical-writing](skills/technical-writing/SKILL.md). Relaxed heading rules and made the additional prose review optional.
 - [unslop](skills/unslop/SKILL.md)
 
 ## Uizze
@@ -39,6 +39,6 @@ The package includes its [Apache 2.0 license](skills/ui-taste/LICENSE), [third-p
 ## Other design skills
 
 - [thinkui](skills/thinkui/SKILL.md) comes from the [ThinkUI repository](https://github.com/Dionisselami/thinkui/tree/b94cbdfbdd30b872288116e4c2c68a4ed0b70e56/skills/thinkui). The skill declares an MIT license and uses a hosted MCP service.
-- [design-taste-frontend](skills/design-taste-frontend/SKILL.md) comes from [Leon Lin's Taste Skill repository](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill). The copy includes the repository's MIT license and the original asset credits.
-- [emil-design-eng](skills/emil-design-eng/SKILL.md) comes from [Emil Kowalski's skills repository](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/emil-design-eng). The copy includes the repository's license.
-- [web-design-guidelines](skills/web-design-guidelines/SKILL.md) comes from [Vercel's agent skills repository](https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines). The copy includes the MIT license from the bundled [guidelines source](https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937).
+- [design-taste-frontend](skills/design-taste-frontend/SKILL.md) comes from [Leon Lin's Taste Skill repository](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill). The copy includes the repository's MIT license and the original asset credits. Local changes allow brand-specific colours and independent checks after a gate error.
+- [emil-design-eng](skills/emil-design-eng/SKILL.md) comes from [Emil Kowalski's skills repository](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/emil-design-eng). The copy includes the repository's license. Local changes skip the introductory pause for actionable requests and allow authorized video review.
+- [web-design-guidelines](skills/web-design-guidelines/SKILL.md) comes from [Vercel's agent skills repository](https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines). The copy includes the MIT license from the bundled [guidelines source](https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937). Local changes infer review scope from the request and changed files.

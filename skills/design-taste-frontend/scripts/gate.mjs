@@ -742,7 +742,7 @@ const FP = fp.digest('hex').slice(0, 16) + (QUICK ? '-quick' : '');
 let waiverText = ''; try { waiverText = fs.readFileSync(waiverFile, 'utf8'); } catch { /* none */ }
 const ROUND_KEY = FP + ':' + crypto.createHash('sha1').update(waiverText).digest('hex').slice(0, 8);
 
-const errorReason = what => `tasteskill gate: the checks could not run (${what}), so the page was not fully checked. Do not rerun them: put "GATE: ERROR (${what})" and what was not checked in your report, then finish.`;
+const errorReason = what => `tasteskill gate: the checks could not run (${what}), so the page was not fully checked. Report "GATE: ERROR (${what})". Run available independent checks and report remaining gaps. Keep the gate status unchanged.`;
 // the whole run has a budget: past it, our children die; the first time the agent is told to report it
 const guard = setTimeout(() => {
   for (const c of children) killTree(c);
@@ -821,7 +821,7 @@ if (n === 0 && crashed) {
   if (!record('error', { note: what })) { if (HOOK) allow('could not record the run; stop allowed'); }
   if (HOOK) { if (state.errorTold) allow('checks crashed (' + what + '); told once, stop allowed'); state.errorTold = true; block(errorReason(what)); }
   printAll('gate: no FAIL in what ran, but not everything ran');
-  print('Do not rerun it: put the GATE line and what was not checked in your report, then finish.');
+  print('Report the GATE line. Run available independent checks and report remaining gaps. Keep the gate status unchanged.');
   console.log(`GATE: ERROR (${what})`); process.exit(2);
 }
 

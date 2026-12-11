@@ -61,7 +61,7 @@ as `icons.mjs` printed it.
 
 ### The violet rule (a judgement, stated)
 
-"Never violet or lavender" is a rule for the page's own design. A third-party logo is its owner's mark and is not
+The default palette avoids violet and lavender unless the brief or brand calls for them. A third-party logo is its owner's mark and is not
 recoloured, but a block of violet breaks the palette. By the share of coloured fills that are violet (`check` prints it; deep navy is not violet):
 
 - Half or more (Stripe, Twitch, Google Forms, Terraform, Datadog, ClickUp, Loom, Kotlin, C#, .NET, Bootstrap, ESLint ...): flagged

@@ -126,8 +126,8 @@ GATE: DONE (<the user's words>)      after --done
 PASS: finish. FAIL: fix what it lists and run it again. OPEN: stop fixing; the open FAILs and the waivers
 go in the report. QUICK: a look between rounds, never the last line of a build. SETUP (no page yet, a
 framework's source shell, a page that is not local): arm what a browser can open (`--start`, above) and
-run it again. ERROR (the checks themselves could not run) or OFF (no build armed here): put the line in
-the report and finish; do not rerun. Above the line: every open FAIL with where it is and the fix, every
+run it again. ERROR (the checks themselves could not run) or OFF (no build armed here): report the status,
+perform available independent checks and list any gaps. These checks cannot establish a gate pass. Above the line: every open FAIL with where it is and the fix, every
 waiver, the first WARNs. `--quick` (the checker at 1440 and 390, the layout check at 1440) is never a round. The crops are in
 `.taste-skill/gate/consistency`.
 

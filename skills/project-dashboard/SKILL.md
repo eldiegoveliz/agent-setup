@@ -18,5 +18,5 @@ To save work, rewrite `STATUS.md` only when the human asks or runs this skill. W
 3. Next: what remains.
 4. Human: last human decision and open request.
 
-Keep each section under 5 lines. Write facts, not summaries.
+Keep sections concise and preserve facts needed to resume work.
 

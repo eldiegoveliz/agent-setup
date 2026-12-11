@@ -10,9 +10,9 @@ Polish comes from a pile of small details that compound. This skill is the refer
 
 When reviewing, slow the interface down. What feels off at 10% speed is what is subtly wrong at full speed.
 
-Keep the project's component library, tokens and density, and match its motion language except where a rule below prescribes an exact interaction.
+Keep the project's component library, tokens, density and motion language.
 
-Every duration, curve, scale and blur below is a specific value, not a range to approximate. `cubic-bezier(0.2, 0, 0, 1)` is not `cubic-bezier(0.4, 0, 0.2, 1)`, and `0.96` is not `0.95`. Use what is written.
+Use the values below as defaults when the project's design system and interaction requirements leave the choice open.
 
 This skill covers visual polish, not a comprehensive typography, accessibility, or layout review. Preserve the project's text styling, grouping, breakpoints, hit areas, focus indicators, keyboard support, and ARIA semantics. Respect reduced motion in every animation recipe. Do not claim those domains were audited merely because the UI-polish checks passed.
 
@@ -42,9 +42,9 @@ Use a small fixed `translateY` rather than full height. Exits should be softer t
 
 ## Contextual icon animations
 
-Animate icons with `opacity`, `scale` and `blur` rather than toggling visibility. Use exactly these values: scale `0.25` to `1`, opacity `0` to `1`, blur `4px` to `0px`.
+Animate icons with `opacity`, `scale` and `blur` rather than toggling visibility. Suggested values: scale `0.25` to `1`, opacity `0` to `1`, blur `4px` to `0px`.
 
-With a motion library (`motion` or `framer-motion` in `package.json`), match that package's import path, or nearby imports where both exist. Use `transition: { type: "spring", duration: 0.3, bounce: 0 }`. Bounce is always `0`.
+With a motion library (`motion` or `framer-motion` in `package.json`), match that package's import path, or nearby imports where both exist. Use `transition: { type: "spring", duration: 0.3, bounce: 0 }`. Default to zero bounce.
 
 Without one, keep both icons in the DOM with one absolutely positioned, and cross-fade with `cubic-bezier(0.2, 0, 0, 1)`. That gives you enter and exit with no dependency. Both recipes are in [icon-transitions.md](icon-transitions.md).
 
@@ -54,7 +54,7 @@ Give images a `1px` outline at low opacity for consistent depth. Pure black in l
 
 ## Scale on press
 
-A `scale(0.96)` on click gives a button tactile feedback. Always `0.96`; anything below `0.95` feels exaggerated. Add a `static` prop to switch it off where motion would distract. See [recipes for CSS, Tailwind and Motion](animations.md#scale-on-press).
+A `scale(0.96)` on click gives a button tactile feedback. Use `0.96` as a starting point and match existing interactions. Add a `static` prop to switch it off where motion would distract. See [recipes for CSS, Tailwind and Motion](animations.md#scale-on-press).
 
 ## Skip animation on page load
 

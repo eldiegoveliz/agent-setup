@@ -221,7 +221,7 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    place`). A dealt part that needs a photograph the page lacks is dealt again (`sections.md` section 2). Take the
    first palette and the first pairing printed (the next only when the first clashes with the
    client's own logo or photographs, or the pairing fails `hero-lines`, said on plan line 2); the client's own colours go through
-   `start.mjs brand` instead (`sections.md` section 4, Look); never violet: deal again. Keep the `:root` block as printed. Radius: `sharp` for fintech and developer tools, `soft` by default,
+   `start.mjs brand` instead (`sections.md` section 4, Look). Use brand mode for violet or lavender when the brief or brand calls for it. Keep the `:root` block as printed. Radius: `sharp` for fintech and developer tools, `soft` by default,
    `round` for consumer apps, square on a place. On tech only: the lit ground (`<html data-ground>`:
    `sand|sky|sage` through the one-liner), the CSS grounds (`backgrounds.md`) and the one effect
    (`effects-usage.md`). Write every result on plan line 2 and in
@@ -282,7 +282,8 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    and report the open FAILs.
    `GATE: SETUP` (no page yet, a framework's source shell, a page that is not local): arm what a
    browser can open (step 1) and run it again. `GATE: ERROR` (the checks could not run) or
-   `GATE: OFF`: put the line in the report and finish; do not rerun. Never edit
+   `GATE: OFF`: report the status. If the gate cannot run, perform available independent checks
+   for layout, overflow and interactions. Report unverified items and never count these checks as a gate pass. Never edit
    the kit's files or hide anything from the checker. A FAIL you judge false is waived in
    `.taste-skill/waivers.json` with its reason, never fixed by gaming the check (`references/gate.md`);
    a word from the client's own copy that copy-lint FAILs is waived hit by hit, the brief as the reason
@@ -370,8 +371,7 @@ Each line names its checks: `consistency.mjs` ids in brackets, `check.mjs` findi
   the report as one, never shown with another maker's name or logo); a product page that never
   shows the product.
 - A drawn look-alike of a real logo; invented reviews, quotes, customers or figures.
-- Violet or lavender in the page's own design: accent, ground, gradient, effect colour or tint (a
-  real third-party logo keeps its own colours, `icons.md`).
+- Defaulting to violet or lavender without a reason in the brief or brand. Third-party logos keep their own colours (`icons.md`).
 - Copying a reference site's code, copy, pictures or signature effect.
 - Deleting or editing the kit's own files (`assets/`, `scripts/`) to clear a check: a check that
   flags a kit file is reported, and the page is checked again after any change.
