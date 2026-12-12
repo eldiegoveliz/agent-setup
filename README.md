@@ -14,7 +14,7 @@ git clone https://github.com/eldiegoveliz/agent-setup.git ~/.agents
 If you already have a setup, clone this repository elsewhere and copy the skill folders you want into your existing `~/.agents/skills/`.
 
 The actual skill files are included in `skills/`. No submodules, symlinks, or additional downloads are needed to get these files.
-Skill support depends on your agent. This selection includes `how` and `arena`, their reference files, and the supporting principle skills. The adapted workflows prefer Terra and Sol at medium reasoning with fast mode disabled. Model access, delegation, and other tools depend on your environment. Settings that cannot be applied or verified should be reported. This is not the complete pstack plugin. Optional workflows mentioned in the text, such as `show-me-your-work`, are not included.
+Skill support depends on your agent. This selection includes `how` and `arena`, their reference files, and the supporting principle skills. The adapted workflows use [live model selection](skills/astra-orchestrate/SKILL.md) with fast mode disabled. Model access, delegation, and other tools depend on your environment. Settings that cannot be applied or verified should be reported. This is not the complete pstack plugin. Optional workflows mentioned in the text, such as `show-me-your-work`, are not included.
 
 ## Skill selection
 

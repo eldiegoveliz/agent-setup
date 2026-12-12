@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Explore the codebase to answer "how does X work?" questions. Produce architectural explanations at the level of a senior engineer onboarding onto a subsystem, enough to build a working mental model, not so much that it reads like annotated source code.
 
+For all workers, follow the [model and effort guidance](../astra-orchestrate/SKILL.md) and current user preferences. Keep fast mode disabled and report if the setting cannot be applied or verified.
+
 ## Step 1. Assess Complexity
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.
@@ -22,11 +24,6 @@ When in doubt, take the simple path.
 Decompose the question into 2 to 4 exploration angles, each a distinct slice of the subsystem. Launch the explorers in parallel using the environment's available delegation tool. If delegation is unavailable, explore the angles directly using the same prompts:
 
 - Agent role: general-purpose code explorer.
-- Preferred model: `gpt-5.6-terra`.
-- Reasoning effort: `medium`.
-- Fast mode: disabled.
-- Use the environment's supported configuration or tool parameters. Report any model, reasoning, or fast-mode setting that cannot be applied or verified. When working directly, use the current session and disclose any difference from the preferred setup.
-- If this model is unavailable, report that before using another model.
 - Do not modify files or external state. Use enforced read-only permissions when supported.
 
 Each explorer gets the prompt in `references/explorer-prompt.md` with its angle filled in. Then go to Step 3.
@@ -36,11 +33,6 @@ Each explorer gets the prompt in `references/explorer-prompt.md` with its angle 
 Delegate exploration and explanation to one subagent using the environment's available delegation tool. If delegation is unavailable, perform the work directly:
 
 - Agent role: code explorer and explainer.
-- Preferred model: `gpt-5.6-terra`.
-- Reasoning effort: `medium`.
-- Fast mode: disabled.
-- Use the environment's supported configuration or tool parameters. Report any model, reasoning, or fast-mode setting that cannot be applied or verified. When working directly, use the current session and disclose any difference from the preferred setup.
-- If this model is unavailable, report that before using another model.
 - Do not modify files or external state. Use enforced read-only permissions when supported.
 
 Build its prompt from `references/explainer-prompt.md` without the explorer-findings section. Go to Step 4.
@@ -50,11 +42,6 @@ Build its prompt from `references/explainer-prompt.md` without the explorer-find
 Once exploration is complete, delegate synthesis to one subagent using the environment's available delegation tool. If delegation is unavailable, synthesize the findings directly:
 
 - Agent role: synthesizer for complex explanations.
-- Preferred model: `gpt-5.6-sol`.
-- Reasoning effort: `medium`.
-- Fast mode: disabled.
-- Use the environment's supported configuration or tool parameters. Report any model, reasoning, or fast-mode setting that cannot be applied or verified. When working directly, use the current session and disclose any difference from the preferred setup.
-- If this model is unavailable, report that before using another model.
 - Do not modify files or external state. Use enforced read-only permissions when supported.
 
 Build its prompt from `references/explainer-prompt.md` with every explorer's findings filled in.

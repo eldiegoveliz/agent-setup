@@ -1,14 +1,14 @@
 ---
 name: astra-orchestrate
-description: Coordinate multi-step work with GPT-6.2 Astra when delegation helps.
+description: Coordinate independent parts of a multi-step task when delegation helps, across models and providers.
 ---
 
 # Astra Orchestrate
 
-Use only when trusted host metadata identifies the main agent as `gpt-6.2-astra`.
+Keep strategy, synthesis and final acceptance with the main agent. Handle small or tightly coupled work directly.
 
-Keep strategy, architecture, and final acceptance with Astra. Handle small, tightly coupled changes directly when delegation would add overhead.
+Check the live provider catalog before delegating. Choose each worker's model and reasoning effort for the task, accounting for token cost. Pass both explicitly. Honor user selections and report unavailable settings or provider failures before choosing an alternative. Never silently substitute a model.
 
-- Use smaller models freely for straightforward, well-scoped tasks. Choose each worker's model and reasoning effort from the host's supported options based on what the task needs. Honor any settings the user specifies.
-- Spawn as many workers in parallel as the host allows when there is enough independent work to benefit. Give each worker a clear objective, scope, and definition of done. Use separate files or worktrees for changes that could collide.
-- Ask workers for concise findings, artifact paths, and anything still unresolved. Check the important findings and the combined result before calling the work done.
+When choosing Sol, use the latest Sol available from the selected provider. Its maximum reasoning effort is `high`. Any supported lower effort is fine. This cap applies only to the latest Sol worker, including when inherited settings would exceed it. Terra, Luna and other families have no user-imposed effort limits. Keep the primary session's settings unchanged.
+
+Parallelize independent work only when the benefit warrants the extra tokens. Give each worker a clear objective, authorized scope and verification criteria. Separate overlapping edits. Ask for concise findings, evidence and unresolved issues. Verify the combined result before reporting completion.

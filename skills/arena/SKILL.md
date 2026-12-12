@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Produce two candidates for the same task. Compare their results against the user's requirements, choose a base, and incorporate useful improvements from the other candidate. Verify the final result.
 
+For all workers, follow the [model and effort guidance](../astra-orchestrate/SKILL.md) and current user preferences. Keep fast mode disabled and report if the setting cannot be applied or verified.
+
 ## Phase A: Define the task
 
 1. State the artifact each candidate should produce and the permitted scope of changes.
@@ -18,11 +20,6 @@ Produce two candidates for the same task. Compare their results against the user
 Candidate setup:
 
 - Agent role: independent solution candidate.
-- Preferred model: `gpt-5.6-terra` for ordinary tasks; `gpt-5.6-sol` for complex tasks involving multiple components or difficult constraints.
-- Reasoning effort: `medium`.
-- Fast mode: disabled.
-- Use the environment's supported configuration or tool parameters. Report any model, reasoning, or fast-mode setting that cannot be applied or verified. When working directly, use the current session and disclose any difference from the preferred setup.
-- If this model is unavailable, report that before using another model.
 - Modify only the candidate's assigned files within the user's authorized scope. Do not publish or modify external state unless explicitly authorized.
 
 ## Phase B: Produce candidates
@@ -42,11 +39,6 @@ Use a separate judge only when the user requests one or a consequential, unresol
 Optional judge setup:
 
 - Agent role: independent reviewer of completed candidates.
-- Preferred model: `gpt-5.6-sol`.
-- Reasoning effort: `medium`.
-- Fast mode: disabled.
-- Use the environment's supported configuration or tool parameters. Report any model, reasoning, or fast-mode setting that cannot be applied or verified. When working directly, use the current session and disclose any difference from the preferred setup.
-- If this model is unavailable, report that before using another model.
 - Do not modify files or external state. Use enforced read-only permissions when supported.
 
 Agreement is supporting evidence, not proof of correctness. Disagreement can reflect legitimate tradeoffs, missing evidence, or different interpretations. Inspect the reasons and verify decisive claims before choosing.
