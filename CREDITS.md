@@ -28,6 +28,15 @@ The following skill folders originate from `pstack/skills/` at the source commit
 - [technical-writing](skills/technical-writing/SKILL.md). Relaxed heading rules and made the additional prose review optional.
 - [unslop](skills/unslop/SKILL.md)
 
+## tstack
+
+- Author: Theo Browne, also known as t3dotgg.
+- Source: [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414).
+- Source commit: `b4260d887cf22bd26617cdf86847138577d46414`.
+- License: [MIT, copyright 2026 Theo Browne](LICENSES/tstack.txt).
+
+[council](skills/council/SKILL.md) is an unchanged copy of `skills/council/` at the source commit above.
+
 ## Uizze
 
 [ui-taste](skills/ui-taste/SKILL.md) comes from Uizze's [hosted skill index](https://uizze.sh/.well-known/agent-skills/index.json). This copy uses the `uizze-design-v14` release (skill version `0.3.0`).
