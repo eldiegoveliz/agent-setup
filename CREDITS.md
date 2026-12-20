@@ -35,7 +35,10 @@ The following skill folders originate from `pstack/skills/` at the source commit
 - Source commit: `b4260d887cf22bd26617cdf86847138577d46414`.
 - License: [MIT, copyright 2026 Theo Browne](LICENSES/tstack.txt).
 
-[council](skills/council/SKILL.md) is an unchanged copy of `skills/council/` at the source commit above.
+The following skill folders originate from `skills/` at the source commit above:
+
+- [council](skills/council/SKILL.md): adapted for two providers, with Opus and Astra as scoring judges and Sol as a non-scoring investigator. Added per-role effort, a findings format and round limit based on sol-loop, and a stopping rule based on verified bugs.
+- [sol-loop](skills/sol-loop/SKILL.md): capped Sol's reasoning effort at `high`.
 
 ## Uizze
 
