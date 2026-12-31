@@ -9,7 +9,7 @@ This is my personal AI team: one coordinator I message from my phone, long-lived
 ## How it works
 
 1. I send a request to the **coordinator**. It answers small questions itself and assigns larger work.
-2. A **project lead** or **operator** does the work in the real repository or on the real host. **Specialist** guides are used only when a task needs them.
+2. A **project lead** or **operator** does the work in the real repository or on the real host. **Specialist** guides are used only when a task needs them. The coordinator can also create temporary specialists beyond the included guides. Each starts with fresh context, so it doesn't inherit stale assumptions or unrelated history. For example, an independent reviewer gets the requirements and the diff, but not the implementation discussion.
 3. The coordinator checks the result against files, diffs, tests or the live system, then gives me one answer.
 
 Each role keeps its decisions and current status in private notes, so work can move to a fresh context. I run this in [T3 Code](https://t3.codes) with Codex and Claude. The guides are plain Markdown and can be adapted to any client that can read files and message or delegate to other agents.
