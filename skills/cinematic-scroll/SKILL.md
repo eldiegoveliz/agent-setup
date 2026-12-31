@@ -1,5 +1,6 @@
 ---
 name: cinematic-scroll
+disable-model-invocation: true
 description: Design and build explicitly cinematic websites, scroll-driven product stories, interactive portfolios, and real-time 3D web experiences. Use when the request calls for cinematic art direction, scroll-story choreography, a cinematic storyboard, or repairs to those experiences in standalone HTML or existing apps. Includes responsive, reduced-motion, and static fallbacks. Not for generic redesigns, ordinary dashboards, routine UI animation, or scroll-performance-only repairs.
 metadata:
   version: 2.7.6

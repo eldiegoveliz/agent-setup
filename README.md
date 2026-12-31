@@ -14,15 +14,33 @@ git clone https://github.com/eldiegoveliz/agent-setup.git ~/.agents
 If you already have a setup, clone this repository elsewhere and copy the skill folders you want into your existing `~/.agents/skills/`.
 
 The actual skill files are included in `skills/`. No submodules, symlinks, or additional downloads are needed to get these files.
-Skill support depends on your agent. This selection includes `how` and `arena`, their reference files, and the supporting principle skills. The adapted workflows use [live model selection](skills/astra-orchestrate/SKILL.md) with fast mode disabled. Model access, delegation, and other tools depend on your environment. Settings that cannot be applied or verified should be reported. This is not the complete pstack plugin. Optional workflows mentioned in the text, such as `show-me-your-work`, are not included.
+Skill support depends on your agent. This selection includes `how` and `arena`, their reference files, and three active principle skills. Keep the archive alongside the skills when using the linked principle references. The adapted workflows use [live model selection](skills/astra-orchestrate/SKILL.md) with fast mode disabled. Model access, delegation, and other tools depend on your environment. Settings that cannot be applied or verified should be reported. This is not the complete pstack plugin. Optional workflows mentioned in the text, such as `show-me-your-work`, are not included.
 
 ## Skill selection
 
-`frontend-design` is the general frontend design skill. `cinematic-scroll` applies only to explicitly cinematic experiences, while `zero-jank-scroll` owns scroll architecture, correctness, and performance.
+| Request | Start here |
+| --- | --- |
+| Compare local, remote and live revisions or publish a release | [ship](skills/ship/SKILL.md) |
+| Investigate resources, services or duplicate databases | [vps](skills/vps/SKILL.md) |
+| Recover work across threads and machines | [handoff](skills/handoff/SKILL.md), which replaces project-dashboard |
+| Trace a sync problem across devices | [sync-doctor](skills/sync-doctor/SKILL.md) |
+| Compare visual directions | [design-lab](skills/design-lab/SKILL.md) |
+| Audit a financial model or backtest | [quant-review](skills/quant-review/SKILL.md) |
 
-`better-ui` and `scroll-craft` are manual specialists. In Pi, invoke them with `/skill:better-ui` or `/skill:scroll-craft`. Scrollcraft uses its own standalone HTML/CSS/JS engine and production workflow; it is not the default for app UI. The other skills marked `disable-model-invocation: true` also stay out of automatic selection.
+Use frontend-design for everyday interface work, ui-taste for focused critique and zero-jank-scroll for scroll performance. Invoke cinematic-scroll and better-ui explicitly. Use thinkui when its integration is available. Use hf-cli for Hugging Face resources.
 
-`hf-cli` applies to Hugging Face resources, not general ML or cloud-storage questions. `libraries-dev` applies to requests for its React effect packages. `project-dashboard` supports project handoffs from an existing `STATUS.md` without replacing verification against the current code.
+The [archive](archive/) preserves older workflows, specialized design guides and detailed principles outside the active skills directory. To restore one, copy its folder back under skills, check its relative links and reload the client. Keep the original license and credits. Clients with separate catalogs can link the desired skill folders individually. For example, to add only the six workflows to Claude Code from a standard checkout, run the following in Bash. Existing entries are left intact.
+
+```bash
+mkdir -p "$HOME/.claude/skills"
+for name in ship vps handoff sync-doctor design-lab quant-review; do
+  source_dir="$HOME/.agents/skills/$name"
+  target="$HOME/.claude/skills/$name"
+  if [[ -f "$source_dir/SKILL.md" && ! -e "$target" && ! -L "$target" ]]; then
+    ln -s "$source_dir" "$target"
+  fi
+done
+```
 
 ## Maintain the setup
 
