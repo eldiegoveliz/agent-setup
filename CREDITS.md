@@ -1,5 +1,9 @@
 # Credits
 
+## AI collaborators
+
+OpenAI Codex (Astra) and Anthropic Claude (Opus) helped build and document this setup under Diego Véliz's direction. This credits the tools used and doesn't imply endorsement by either company.
+
 ## pstack
 
 - Author: Lauren Tan, also known as poteto.

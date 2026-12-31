@@ -1,59 +1,98 @@
 # agent-setup
 
-My personal agent setup, with skills I write and work I adopt from others.
-Currently, it contains selected skills from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), including adaptations for my personal workflow.
+This is my personal AI team: one coordinator I message from my phone, long-lived agents that own projects and operations, and the skills they share. Copy the role guides and templates to build your own, or take only the skills you want.
 
-## Use the skills
+<p align="center">
+  <img src="docs/screenshots/t3-code-team.jpg" width="320" alt="T3 Code on a phone. A pinned Coordinator thread sits above an Operations group with VPS Operator and AI &amp; Skills, and a Projects group with five project threads, one working and two done.">
+</p>
 
-If you do not already have a `~/.agents` directory, clone this repository there:
+## How it works
+
+1. I send a request to the **coordinator**. It answers small questions itself and assigns larger work.
+2. A **project lead** or **operator** does the work in the real repository or on the real host. **Specialist** guides are used only when a task needs them.
+3. The coordinator checks the result against files, diffs, tests or the live system, then gives me one answer.
+
+Each role keeps its decisions and current status in private notes, so work can move to a fresh context. I run this in [T3 Code](https://t3.codes) with Codex and Claude. The guides are plain Markdown and can be adapted to any client that can read files and message or delegate to other agents.
+
+## Why I split the work
+
+I use Astra, through Codex, as the coordinator because it communicates clearly with me and with the other agents. I give Opus, through Claude, the long implementation tasks because it keeps working through them, and my Claude subscription stretches further for that kind of work. This is my experience on $20 plans. Limits and models change, so try your own split.
+
+## Quickstart
+
+Nothing here configures your agents automatically. You copy the files, create the threads and choose the permissions.
+
+**1. Get the files.** If you already have `~/.agents`, clone elsewhere and adjust the paths below.
 
 ```bash
 git clone https://github.com/eldiegoveliz/agent-setup.git ~/.agents
 ```
 
-If you already have a setup, clone this repository elsewhere and copy the skill folders you want into your existing `~/.agents/skills/`.
-
-The actual skill files are included in `skills/`. No submodules, symlinks, or additional downloads are needed to get these files.
-Skill support depends on your agent. This selection includes `how` and `arena`, their reference files, and three active principle skills. Keep the archive alongside the skills when using the linked principle references. The adapted workflows use [live model selection](skills/astra-orchestrate/SKILL.md) with fast mode disabled. Model access, delegation, and other tools depend on your environment. Settings that cannot be applied or verified should be reported. This is not the complete pstack plugin. Optional workflows mentioned in the text, such as `show-me-your-work`, are not included.
-
-## Skill selection
-
-| Request | Start here |
-| --- | --- |
-| Compare local, remote and live revisions or publish a release | [ship](skills/ship/SKILL.md) |
-| Investigate resources, services or duplicate databases | [vps](skills/vps/SKILL.md) |
-| Recover work across threads and machines | [handoff](skills/handoff/SKILL.md), which replaces project-dashboard |
-| Trace a sync problem across devices | [sync-doctor](skills/sync-doctor/SKILL.md) |
-| Compare visual directions | [design-lab](skills/design-lab/SKILL.md) |
-| Audit a financial model or backtest | [quant-review](skills/quant-review/SKILL.md) |
-
-Use frontend-design for everyday interface work, ui-taste for focused critique and zero-jank-scroll for scroll performance. Invoke cinematic-scroll and better-ui explicitly. Use thinkui when its integration is available. Use hf-cli for Hugging Face resources.
-
-The [archive](archive/) preserves older workflows, specialized design guides and detailed principles outside the active skills directory. To restore one, copy its folder back under skills, check its relative links and reload the client. Keep the original license and credits. Clients with separate catalogs can link the desired skill folders individually. For example, to add only the six workflows to Claude Code from a standard checkout, run the following in Bash. Existing entries are left intact.
+**2. Make a private team folder** outside this public repository. Replace `my-project` with a real name.
 
 ```bash
-mkdir -p "$HOME/.claude/skills"
-for name in ship vps handoff sync-doctor design-lab quant-review; do
-  source_dir="$HOME/.agents/skills/$name"
-  target="$HOME/.claude/skills/$name"
-  if [[ -f "$source_dir/SKILL.md" && ! -e "$target" && ! -L "$target" ]]; then
-    ln -s "$source_dir" "$target"
-  fi
-done
+if [ -e ~/agent-team ]; then
+  echo "~/agent-team already exists, nothing copied"
+else
+  cp -R ~/.agents/team ~/agent-team
+  cd ~/agent-team
+  cp templates/routes.json routes.json
+  cp templates/PENDING.md PENDING.md
+  for role in coordinator infrastructure ai-skills my-project; do
+    mkdir -p "state/$role"
+    cp templates/MEMORY.md templates/STATUS.md "state/$role/"
+  done
+  mkdir projects
+  cp templates/project-lead.md projects/my-project.md
+fi
 ```
 
-## Maintain the setup
+**3. Fill in the blanks.** Set your build machines and limits in `TEAM.md`, the project details in `projects/my-project.md`, and the owners in `routes.json`.
 
-These skills may be outdated. Check the linked sources for updates before relying on them.
+**4. Start the coordinator.** Open a thread, pin it if your client allows, and send:
 
-I keep upstream checkouts locally in `plugins/`, which Git ignores. To update a third-party skill, I pull its upstream checkout and compare the selected files with my copies before applying changes. I preserve the adaptations noted in [CREDITS.md](CREDITS.md), review the result, and record which source revision each updated skill uses. Copying upstream files over adapted skills would overwrite my changes.
+> You are my coordinator. Read ~/agent-team/coordinator.md, ~/agent-team/TEAM.md and your notes in ~/agent-team/state/coordinator. Tell me your role and what is still blank. Don't change anything yet.
 
-For `ui-taste`, download the files listed for the skill in the [Uizze skill index](https://uizze.sh/.well-known/agent-skills/index.json). Run `sha256sum -c CHECKSUMS.sha256` inside the downloaded package before replacing the copy in `skills/ui-taste/`.
+**5. Add one project lead.** Open a thread in that project's repository and send:
 
-My own skills can go directly into `skills/` too.
+> You lead my-project. Read ~/agent-team/projects/my-project.md, ~/agent-team/TEAM.md and your notes in ~/agent-team/state/my-project. Summarize the repository's current state without changing it.
+
+Record the thread in `routes.json`, then ask the coordinator for something small. Add operators and more leads when you have regular work for them.
+
+## Team files
+
+| File | Use |
+| --- | --- |
+| [TEAM.md](team/TEAM.md) | Rules every role follows |
+| [coordinator.md](team/coordinator.md) | Routing, delegation and final checks |
+| [Infrastructure](team/operators/infrastructure.md), [AI & Skills](team/operators/ai-skills.md) | Operators for hosts and for the AI setup itself |
+| [Engineer](team/specialists/engineer.md), [Designer](team/specialists/designer.md), [Researcher](team/specialists/researcher.md) | Guides to apply on demand |
+| [Templates](team/templates/) | Project lead, assignment, memory, status, pending work and routes |
+
+## Skills
+
+| For | Skills |
+| --- | --- |
+| Shipping and operations | [ship](skills/ship/SKILL.md), [vps](skills/vps/SKILL.md), [sync-doctor](skills/sync-doctor/SKILL.md), [handoff](skills/handoff/SKILL.md) |
+| Delegation and review | [astra-orchestrate](skills/astra-orchestrate/SKILL.md), [council](skills/council/SKILL.md), [sol-loop](skills/sol-loop/SKILL.md), [arena](skills/arena/SKILL.md)\*, [blast-radius](skills/blast-radius/SKILL.md)\* |
+| Interface design | [frontend-design](skills/frontend-design/SKILL.md), [design-lab](skills/design-lab/SKILL.md), [ui-taste](skills/ui-taste/SKILL.md), [emil-design-eng](skills/emil-design-eng/SKILL.md), [web-design-guidelines](skills/web-design-guidelines/SKILL.md), [thinkui](skills/thinkui/SKILL.md), [better-ui](skills/better-ui/SKILL.md)\* |
+| Scroll and motion | [zero-jank-scroll](skills/zero-jank-scroll/SKILL.md), [cinematic-scroll](skills/cinematic-scroll/SKILL.md)\* |
+| Understanding and writing | [how](skills/how/SKILL.md)\*, [teach](skills/teach/SKILL.md)\*, [technical-writing](skills/technical-writing/SKILL.md)\*, [unslop](skills/unslop/SKILL.md)\* |
+| Models and data | [quant-review](skills/quant-review/SKILL.md), [hf-cli](skills/hf-cli/SKILL.md) |
+| Design principles | [attack-the-premise](skills/principle-attack-the-premise/SKILL.md)\*, [exhaust-the-design-space](skills/principle-exhaust-the-design-space/SKILL.md)\*, [redesign-from-first-principles](skills/principle-redesign-from-first-principles/SKILL.md)\* |
+
+\* Marked for explicit invocation. Call it by name.
+
+## Docs
+
+- [Orchestration](docs/orchestration.md): when to reuse a thread, start fresh, hand off or let agents talk directly, plus model choice and cost.
+- [Infrastructure](docs/infrastructure.md): resource limits, build machines, fallback and access.
+- [Skills](docs/skills.md): installing in Claude Code, restoring archived skills and updating from upstream.
 
 ## Credits and licenses
 
-See [CREDITS.md](CREDITS.md) for third-party skill sources, revisions, and licenses.
+OpenAI Codex (Astra) and Anthropic Claude (Opus) helped build and document this setup under my direction.
 
-My original contributions are available under the [MIT license](LICENSE). Third-party material retains its original copyright and license notices, including [pstack's MIT license](LICENSES/pstack.txt).
+Many skills come from other authors, including Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) and Theo Browne's [tstack](https://github.com/t3dotgg/tstack). See [CREDITS.md](CREDITS.md) for sources, revisions and changes.
+
+My original work is under the [MIT license](LICENSE). Third-party material keeps its own copyright and license notices.

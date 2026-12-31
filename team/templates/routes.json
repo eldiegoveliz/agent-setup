@@ -1,0 +1,26 @@
+{
+  "coordinator": {
+    "guide": "coordinator.md",
+    "notes": "state/coordinator",
+    "workspace": "<path>",
+    "thread": "<thread link or ID>"
+  },
+  "infrastructure": {
+    "guide": "operators/infrastructure.md",
+    "notes": "state/infrastructure",
+    "workspace": "<path>",
+    "thread": "<thread link or ID>"
+  },
+  "ai-skills": {
+    "guide": "operators/ai-skills.md",
+    "notes": "state/ai-skills",
+    "workspace": "<path>",
+    "thread": "<thread link or ID>"
+  },
+  "my-project": {
+    "guide": "projects/my-project.md",
+    "notes": "state/my-project",
+    "workspace": "<path>",
+    "thread": "<thread link or ID>"
+  }
+}

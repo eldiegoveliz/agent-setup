@@ -3,7 +3,7 @@ name: vps
 description: Diagnose Linux VPS memory, swap, CPU, disk growth, database copies and service health. Use for host audits, cleanup decisions and post-maintenance checks.
 ---
 
-Verify the host and whether the shell sees host processes or only a sandbox. Run `python3 scripts/snapshot.py` relative to this skill for a read-only Linux snapshot. A partial view requires host evidence before attributing usage. On Diego's T3 team coordinate service work with the VPS operator.
+Verify the host and whether the shell sees host processes or only a sandbox. Run `python3 scripts/snapshot.py` relative to this skill for a read-only Linux snapshot. A partial view requires host evidence before attributing usage. If the team has an infrastructure operator, coordinate service work with them.
 
 - Compare available memory, memory pressure, swap traffic over time, CPU wait and recent OOM events. Separate anonymous memory, file cache and tmpfs. Compare service groups without adding parents to their children. Shared pages inflate summed RSS. Use process PSS when needed. Investigate timers, containers and idle workers before recommending a cut.
 - For a historical spike, align the reported interval and time zone with available metrics, service logs, timers and restarts. A current snapshot cannot establish past load. Explain the role of each affected service and check a representative operation after maintenance or reboot.
